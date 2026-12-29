@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-BkdsONtU.js","./dist-EqEAD5Fv.js"])))=>i.map(i=>d[i]);
+import{r,t}from"./dist-EqEAD5Fv.js";import{n}from"./preload-helper-Tajvzt7p.js";var e=r(`App`,{web:()=>n(()=>import(`./web-BkdsONtU.js`).then(r=>()=>new r.AppWeb),__vite__mapDeps([0,1]),import.meta.url)});async function i(r){await t.hide().catch(()=>null),await e.addListener(`backButton`,()=>{r.back()||e.minimizeApp()})}export{i as settleIn};
