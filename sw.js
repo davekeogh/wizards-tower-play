@@ -1,5 +1,5 @@
-const NAME = 'wizards-tower-98c1873dec'
-const FILES = ["./","assets/index-C7MBBSWd.js","assets/dist-EqEAD5Fv.js","assets/native-PkS5YBJM.js","assets/preload-helper-Tajvzt7p.js","assets/web-BkdsONtU.js","assets/index-DXnnhO3U.css","assets/martian-mono-cyrillic-ext-standard-normal-CIwuGIdm.woff2","assets/martian-mono-cyrillic-standard-normal-BXi6eWKh.woff2","assets/martian-mono-extra-standard-normal-BC1Ou-z1.woff2","assets/martian-mono-latin-ext-standard-normal-AiiSMNA6.woff2","assets/martian-mono-latin-standard-normal-DfHxKTkd.woff2","icon-192.png","icon-512.png","icon-maskable.png","manifest.webmanifest"]
+const NAME = 'wizards-tower-c93e28fe93'
+const FILES = ["./","assets/index-BMKLoHV8.js","assets/dist-EqEAD5Fv.js","assets/native-PkS5YBJM.js","assets/popups-D9rutCJ4.js","assets/preload-helper-Tajvzt7p.js","assets/stage-D24Zq7_S.js","assets/web-BkdsONtU.js","assets/index-DXnnhO3U.css","assets/martian-mono-cyrillic-ext-standard-normal-CIwuGIdm.woff2","assets/martian-mono-cyrillic-standard-normal-BXi6eWKh.woff2","assets/martian-mono-extra-standard-normal-BC1Ou-z1.woff2","assets/martian-mono-latin-ext-standard-normal-AiiSMNA6.woff2","assets/martian-mono-latin-standard-normal-DfHxKTkd.woff2","icon-192.png","icon-512.png","icon-maskable.png","manifest.webmanifest"]
 self.addEventListener('install', (e) => e.waitUntil(caches.open(NAME).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())))
 self.addEventListener('activate', (e) =>
   e.waitUntil(
