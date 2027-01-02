@@ -4466,19 +4466,23 @@ void main() {
     return vec2((abs(at) - first - n * pitch) * sign(at), (n + 1.0) * sign(at));
   }
 
-  /** Headlights one way and tail lights the other. */
+  /** Headlights one way and tail lights the other. No two are quite the same length or colour. */
   vec3 cars(vec3 c, float across, float along, float which) {
     float way = across > 0.0 ? 1.0 : -1.0;
     float lane = abs(across) - 0.85;
     float gap = 5.2;
     float place = along * way + uTime * (1.7 + hash(vec2(which, way)) * 1.2);
     float n = floor(place / gap);
-    float seen = step(0.45, hash(vec2(n, which + way * 9.0)));
+    vec2 car = vec2(n, which + way * 9.0);
+    float seen = step(0.45, hash(car));
+    float end = mix(0.5, 0.82, hash(car + 17.0));
     float x = fract(place / gap) * gap - gap * 0.5;
-    if (seen > 0.0 && abs(x) < 0.62 && abs(lane) < 0.3) {
-      c = mix(vec3(0.3, 0.36, 0.6), vec3(0.62, 0.3, 0.42), hash(vec2(n, 4.0)));
-      if (abs(lane) > 0.1 && x < -0.44) c = vec3(1.0, 0.93, 0.62);
-      if (abs(lane) > 0.1 && x > 0.48) c = vec3(0.95, 0.2, 0.17);
+    if (seen > 0.0 && abs(x) < end && abs(lane) < 0.3) {
+      c = mix(vec3(0.3, 0.36, 0.6), vec3(0.62, 0.3, 0.42), hash(car + 29.0));
+      c *= 0.8 + 0.45 * hash(car + 41.0);
+      c += 0.12 * (vec3(hash(car + 53.0), hash(car + 67.0), hash(car + 79.0)) - 0.5);
+      if (abs(lane) > 0.1 && x < 0.18 - end) c = vec3(1.0, 0.93, 0.62);
+      if (abs(lane) > 0.1 && x > end - 0.14) c = vec3(0.95, 0.2, 0.17);
     }
     return c;
   }
